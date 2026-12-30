@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trading rewards landing page</title>
+<meta name="claude:search" content="Trading rewards landing page on a black background with orange accents. The first section is a rollable prize carousel with real product photos of iPhone Duo, iPhone 18 Pro Max and Houston Rockets Icon Edition Jersey, and a USD cash prize, each with a NEW badge, and a Register to redeem button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: pure black canvas with orange accents. Prize products float on the black stage,
+   with a soft orange glow behind them. Product photos are background-free PNGs. */
+:root{
+  --orange:#FA5000;
+  --orange-2:#FF6A2A;
+  --black:#000;
+  --d1:#070707;
+  --line:rgba(250,80,0,.22);
+  --white:#fff;
+  --muted:rgba(255,255,255,.72);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--white);font-family:"Montserrat",system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--orange-2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* Header */
+nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;transition:background .25s,padding .25s}
+nav.scrolled{background:rgba(0,0,0,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:.85rem 3rem;box-shadow:0 1px 0 rgba(250,80,0,.15)}
+.logo{font-weight:900;font-size:30px;letter-spacing:-.03em;color:var(--orange);line-height:1}
+.btn-pill{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:#fff;padding:.8rem 2rem;border-radius:50px;font-size:.92rem;font-weight:700;transition:all .2s;white-space:nowrap}
+.btn-pill:hover{background:var(--orange-2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(250,80,0,.35)}
+@media (max-width:600px){nav{padding:1rem 1.2rem}nav.scrolled{padding:.7rem 1.2rem}}
+
+/* Roller section (first on page) */
+.roller-section{min-height:100vh;padding:8.5rem 0 4rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(60% 60% at 50% 40%,rgba(250,80,0,.18),transparent 70%),var(--black)}
+.kicker{display:inline-block;margin:0 auto 1.1rem;font-size:.76rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);border:1px solid var(--line);border-radius:50px;padding:.4rem 1rem}
+.roller-head{text-align:center}
+.roller-head h1{font-weight:800;font-size:clamp(2.1rem,4.4vw,3.6rem);letter-spacing:-.025em;line-height:1.08}
+.roller-head h1 span{color:var(--orange)}
+.roller-head p{color:var(--muted);margin:.8rem auto 0;max-width:540px;font-size:.96rem}
+
+.stage{position:relative;height:440px;margin:2.4rem auto 0;max-width:1000px;perspective:1400px}
+.slide{--x:0px;position:absolute;left:50%;top:50%;width:300px;transform:translate(calc(-50% + var(--x)),-50%) scale(.72);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s ease;z-index:1}
+.slide.active{--x:0px;transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto;z-index:3}
+.slide.next{--x:300px;transform:translate(calc(-50% + 300px),-50%) scale(.72);opacity:.45;z-index:2}
+.slide.prev{--x:-300px;transform:translate(calc(-50% - 300px),-50%) scale(.72);opacity:.45;z-index:2}
+.slide.hidden{--x:0px;transform:translate(-50%,-50%) scale(.5);opacity:0;z-index:1}
+.glow{position:absolute;left:50%;top:50%;width:460px;height:460px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(250,80,0,.32),transparent 65%);animation:pulseG 5s ease-in-out infinite;z-index:0}
+@keyframes pulseG{50%{transform:translate(-50%,-50%) scale(1.07);opacity:.8}}
+
+/* Product stage, no card background */
+.pcard{position:relative;height:300px;display:flex;align-items:center;justify-content:center}
+.pcard img{position:relative;z-index:1;max-width:82%;max-height:78%;object-fit:contain;filter:drop-shadow(0 26px 30px rgba(0,0,0,.7));animation:float 6s ease-in-out infinite}
+.slide.next .pcard img,.slide.prev .pcard img{animation-delay:-2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.newtag{position:absolute;top:6px;right:18px;z-index:4;width:44px;height:44px;display:grid;place-items:center;font-weight:900;font-size:11px;letter-spacing:.02em;color:#fff;background:var(--orange);clip-path:polygon(50% 0%,61% 12%,76% 6%,80% 21%,95% 24%,89% 38%,100% 50%,89% 62%,95% 76%,80% 79%,76% 94%,61% 88%,50% 100%,39% 88%,24% 94%,20% 79%,5% 76%,11% 62%,0% 50%,11% 38%,5% 24%,20% 21%,24% 6%,39% 12%)}
+.seal{position:absolute;right:20px;bottom:6px;z-index:4;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 40% 35%,#fff3d6,#e8c58a 55%,#c99a52);box-shadow:0 6px 14px rgba(0,0,0,.4);font-weight:900;color:#c4621a;line-height:1}
+.seal::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed rgba(140,80,20,.55)}
+.seal small{display:block;font-size:8px;font-weight:700;color:#8a4a16;letter-spacing:.02em}
+.seal b{font-size:15px;display:block;margin-top:1px}
+.seal i{display:block;font-style:normal;font-size:7px;color:#8a4a16;letter-spacing:3px;margin-top:2px}
+
+/* USD cash: supplied gold coin image, black background blended into the stage */
+.usd-coin{position:relative;z-index:1;width:230px;height:230px;object-fit:contain;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(250,180,40,.35))}
+
+.pname{margin-top:1rem;text-align:center;font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:1.1rem;color:var(--white)}
+
+/* Carousel */
+.carousel{position:relative;max-width:1000px;margin:0 auto}
+.dots-row{display:flex;justify-content:center;margin-top:1.6rem}
+
+/* Controls */
+.controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:1.6rem}
+.arrow{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--orange);display:grid;place-items:center;transition:all .2s;color:var(--white)}
+.arrow:hover{background:var(--orange)}
+.arrow svg{width:20px;height:20px}
+.dots{display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50px;background:rgba(255,255,255,.25);transition:all .3s}
+.dot.on{width:30px;background:var(--orange)}
+.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:1.5rem}
+.pill{padding:.6rem 1.3rem;border-radius:50px;border:1px solid rgba(255,255,255,.16);color:var(--muted);font-weight:700;font-size:.88rem;transition:all .2s}
+.pill:hover{color:var(--white);border-color:var(--orange)}
+.pill[aria-selected="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.cta-row{display:flex;justify-content:center;margin-top:2rem}
+.rule{text-align:center;color:var(--muted);font-size:.86rem;margin-top:1.3rem}
+.rule b{color:var(--white)}
+
+/* Instruments */
+section.alt{padding:6rem 0;background:var(--d1)}
+.head{text-align:center;margin-bottom:2.8rem}
+.head h2{font-weight:800;font-size:clamp(2rem,3.6vw,3rem);letter-spacing:-.02em;line-height:1.1}
+.head h2 span{color:var(--orange)}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:2.6rem}
+.tab{padding:.7rem 1.5rem;border-radius:50px;border:1px solid rgba(255,255,255,.14);color:var(--muted);font-weight:700;font-size:.92rem;transition:all .2s}
+.tab:hover{color:var(--white);border-color:var(--orange)}
+.tab[aria-selected="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.panel{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+@media (max-width:900px){.panel{grid-template-columns:1fr}}
+.panel-body{transition:opacity .35s ease,transform .35s ease}
+.panel-body.swap{opacity:0;transform:translateY(8px)}
+.panel h3{font-weight:800;font-size:2.2rem;letter-spacing:-.02em;margin-bottom:1rem}
+.panel p{color:var(--muted);font-size:.98rem;max-width:520px;margin-bottom:1rem}
+.card{position:relative;background:linear-gradient(160deg,#0e0e0e 0%,#0a0a0a 55%,#280e02 100%);border:1px solid var(--line);border-radius:24px;padding:2.2rem;overflow:hidden}
+.card::before{content:"";position:absolute;bottom:0;right:0;width:70%;height:70%;background:radial-gradient(ellipse at bottom right,rgba(250,80,0,.3),transparent 65%);pointer-events:none}
+.card .brand{position:relative;font-weight:800;color:var(--orange);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.card h4{position:relative;font-weight:800;font-size:1.6rem;margin:.3rem 0 1rem;line-height:1.15}
+.card ul{position:relative;list-style:none}
+.card li{display:flex;align-items:center;gap:12px;padding:.85rem 0;border-top:1px solid rgba(255,255,255,.08);font-weight:600;font-size:.96rem}
+.card li::before{content:"";flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* FAQ */
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid rgba(255,255,255,.1);padding:1.2rem 0}
+details summary{list-style:none;cursor:pointer;font-weight:700;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:20px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--orange);font-size:1.6rem;font-weight:700;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:.7rem;max-width:70ch;font-size:.94rem}
+
+/* Final CTA */
+.final{padding:6rem 0;text-align:center;background:radial-gradient(50% 90% at 50% 120%,rgba(250,80,0,.35),transparent 70%),var(--black)}
+.final h2{font-weight:800;font-size:clamp(2.2rem,4.4vw,3.4rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:1rem}
+.final h2 span{color:var(--orange);display:block}
+.final p{color:var(--muted);margin-bottom:2rem}
+
+/* Footer */
+footer{background:var(--black);border-top:1px solid rgba(255,255,255,.08);padding:2.2rem 0;color:var(--muted);font-size:.78rem}
+footer strong{color:var(--white)}
+footer .disc{max-width:680px;margin-top:.6rem}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);display:none;place-items:center;z-index:200;padding:20px}
+.modal.open{display:grid;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.sheet{position:relative;width:100%;max-width:430px;background:linear-gradient(160deg,#0e0e0e,#0a0a0a 55%,#280e02);border:1px solid var(--line);border-radius:24px;padding:2.2rem}
+.sheet h3{font-weight:800;font-size:1.5rem;margin-bottom:.4rem}
+.sheet>p{color:var(--muted);font-size:.9rem;margin-bottom:1.4rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.8rem;font-weight:700;margin-bottom:.4rem;color:var(--muted)}
+.field input{width:100%;padding:.85rem 1rem;border-radius:50px;border:1px solid rgba(255,255,255,.14);background:#000;color:var(--white);font:500 .95rem "Montserrat",sans-serif}
+.field input:focus{outline:none;border-color:var(--orange)}
+.sheet .btn-pill{width:100%;margin-top:.4rem}
+.close{position:absolute;top:10px;right:16px;font-size:1.8rem;color:var(--muted);line-height:1}
+.ok{display:none;text-align:center;padding:1rem 0}
+.ok.show{display:block}
+.note{font-size:.75rem;color:var(--muted);margin-top:.9rem;text-align:center}
+
+@media (max-width:700px){.stage{height:400px}.slide{width:240px}.slide.next{--x:220px;transform:translate(calc(-50% + 220px),-50%) scale(.7)}.slide.prev{--x:-220px;transform:translate(calc(-50% - 220px),-50%) scale(.7)}.pcard{height:250px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+  <a href="#top" class="logo" aria-label="Home">wetrade</a>
+  <a class="btn-pill" href="https://portal.wetrade.com/register?campaign=PH_Meta_Branded_WetradeUSP_Conv_Jan27&amp;language=en&amp;utm_country=PH&amp;utm_source=SC&amp;utm_medium=FB&amp;utm_campaign=WetradeUSP&amp;utm_date=46049" target="_blank" rel="noopener">Register</a>
+</nav>
+
+<main id="top">
+<!-- PRIZE ROLLER (first section) -->
+<section class="roller-section" id="prizes" aria-label="Prizes">
+  <div class="wrap roller-head">
+    <span class="kicker">Trading rewards program</span>
+    <h1>Win <span>big</span> with every trade</h1>
+    <p>Pick a prize to see it up close. Every trading lot you place earns one point toward your reward.</p>
+  </div>
+
+  <div class="carousel">
+  <div class="stage" id="stage" aria-live="polite">
+    <div class="glow" aria-hidden="true"></div>
+
+    <!-- iPhone Duo -->
+    <div class="slide active" data-i="0">
+      <div class="pcard">
+                <img src="img/duo.png" alt="iPhone Duo foldable phone">
+      </div>
+      <div class="pname">iPhone Duo</div>
+    </div>
+
+    <!-- iPhone 18 Pro Max -->
+    <div class="slide next" data-i="1">
+      <div class="pcard">
+                <img src="img/pro.png" alt="iPhone 18 Pro Max">
+      </div>
+      <div class="pname">iPhone 18 Pro Max</div>
+    </div>
+
+    <!-- Houston Rockets Icon Edition Jersey -->
+    <div class="slide hidden" data-i="2">
+      <div class="pcard">
+                <img src="img/jersey.png" alt="Houston Rockets Icon Edition Jersey">
+      </div>
+      <div class="pname">Houston Rockets Icon Edition Jersey</div>
+    </div>
+
+    <!-- USD Cash -->
+    <div class="slide hidden" data-i="3">
+      <div class="pcard">
+                <img class="usd-coin" src="img/usd-coin-cut.png" alt="Gold US dollar coin">
+      </div>
+      <div class="pname">USD Cash</div>
+    </div>
+  </div>
+  </div>
+
+  <div class="dots-row"><div class="dots" id="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>
+
+  <div class="cta-row"><a class="btn-pill" href="https://portal.wetrade.com/register?campaign=PH_Meta_Branded_WetradeUSP_Conv_Jan27&amp;language=en&amp;utm_country=PH&amp;utm_source=SC&amp;utm_medium=FB&amp;utm_campaign=WetradeUSP&amp;utm_date=46049" target="_blank" rel="noopener" style="padding:1rem 2.8rem;font-size:1rem">Register to redeem</a></div>
+  <p class="rule"><b>1 trading lot = 1 point</b> &middot; Redeemable as long as you have enough points</p>
+</section>
+
+<!-- INSTRUMENTS -->
+<section class="alt" id="instruments">
+  <div class="wrap">
+    <div class="head">
+      <h2>Over 200 Financial Instruments <span>To Trade On</span></h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Instrument categories">
+      <button class="tab" role="tab" aria-selected="true" data-k="forex">Forex</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="metals">Metals</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="energies">Energies</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="indices">Indices</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="stocks">Stocks</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="cryptos">Cryptos</button>
+    </div>
+    <div class="panel">
+      <div class="panel-body" id="panelBody">
+        <h3 id="pTitle">Forex</h3>
+        <p id="pText"></p>
+      </div>
+      <aside class="card" aria-label="Rewards summary">
+        <div class="brand">wetrade</div>
+        <h4 id="cTitle">Forex Trading</h4>
+        <ul id="cList"></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="head"><h2>Quick <span>answers</span></h2></div>
+    <div class="faq">
+      <details open><summary>How many points do I get per trading lot?</summary><p>You earn exactly one point for every trading lot you place.</p></details>
+      <details><summary>Do my points expire?</summary><p>Points do not expire during the campaign period. Check the full terms for any rules after the campaign ends.</p></details>
+      <details><summary>How do I register?</summary><p>Select Register at the top right, complete the short form, and link your trading account.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>Every lot <span>counts</span></h2>
+    <p>Register once and your trades start adding up.</p>
+    <a class="btn-pill" href="https://portal.wetrade.com/register?campaign=PH_Meta_Branded_WetradeUSP_Conv_Jan27&amp;language=en&amp;utm_country=PH&amp;utm_source=SC&amp;utm_medium=FB&amp;utm_campaign=WetradeUSP&amp;utm_date=46049" target="_blank" rel="noopener" style="padding:1rem 2.8rem;font-size:1rem">Register Now</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>wetrade</strong> &nbsp;&copy; 2026 All rights reserved.
+    <p class="disc">Trading involves substantial risk of loss. Rewards are subject to program terms and conditions. Prizes may change.</p>
+  </div>
+</footer>
+
+<!-- REGISTER MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+  <div class="sheet">
+    <button class="close" aria-label="Close" data-close>&times;</button>
+    <div id="formView">
+      <h3 id="regTitle">Create your account</h3>
+      <p>Takes under a minute. We will link your trading account next.</p>
+      <form id="regForm" novalidate>
+        <div class="field"><label for="rName">Full name</label><input id="rName" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="rEmail">Email</label><input id="rEmail" name="email" type="email" autocomplete="email" required></div>
+        <button class="btn-pill" type="submit">Register</button>
+        <p class="note">This is a preview form. No data is sent or stored.</p>
+      </form>
+    </div>
+    <div class="ok" id="okView">
+      <h3>You are registered</h3>
+      <p style="color:var(--muted);margin:.6rem 0 1.2rem">Start trading and your points will appear here.</p>
+      <button class="btn-pill" data-close style="width:100%">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Header background on scroll */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+/* Prize roller */
+const slides = [...document.querySelectorAll('.slide')];
+const pills = [...document.querySelectorAll('.pill')];
+const dots = [...document.querySelectorAll('.dot')];
+let idx = 0, timer = null, paused = false;
+function go(i) {
+  idx = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => {
+    const d = (n - idx + slides.length) % slides.length;
+    s.classList.toggle('active', d === 0);
+    s.classList.toggle('next', d === 1);
+    s.classList.toggle('prev', d === slides.length - 1);
+    s.classList.toggle('hidden', d !== 0 && d !== 1 && d !== slides.length - 1);
+  });
+  pills.forEach((p, n) => p.setAttribute('aria-selected', n === idx));
+  dots.forEach((d, n) => d.classList.toggle('on', n === idx));
+}
+function restart() { clearInterval(timer); if (!paused) timer = setInterval(() => go(idx + 1), 2200); }
+pills.forEach(p => p.addEventListener('click', () => { go(+p.dataset.go); restart(); }));
+dots.forEach((d, n) => d.addEventListener('click', () => { go(n); restart(); }));
+const stage = document.getElementById('stage');
+stage.addEventListener('mouseenter', () => { paused = true; clearInterval(timer); });
+stage.addEventListener('mouseleave', () => { paused = false; restart(); });
+let sx = null;
+stage.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+stage.addEventListener('touchend', e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 40) { go(idx + (dx < 0 ? 1 : -1)); restart(); }
+  sx = null;
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { go(idx + 1); restart(); }
+  if (e.key === 'ArrowLeft') { go(idx - 1); restart(); }
+});
+go(0);
+restart();
+
+/* Instrument tabs */
+const content = {
+  forex:    { title:'Forex',    t:'Trade major, minor and exotic currency pairs and earn a point on every trading lot you place.', card:'Forex Trading', items:['1 Trading Lot = 1 Point','Points tracked automatically','Redeem anytime'] },
+  metals:   { title:'Metals',   t:'Trade precious and industrial metals and earn a point on every trading lot you place.', card:'Metals Trading', items:['1 Trading Lot = 1 Point','Gold, silver and more','Redeem anytime'] },
+  energies: { title:'Energies', t:'Trade energy markets and earn a point on every trading lot you place.', card:'Energies Trading', items:['1 Trading Lot = 1 Point','Crude oil and natural gas','Redeem anytime'] },
+  indices:  { title:'Indices',  t:'Trade global stock indices and earn a point on every trading lot you place.', card:'Indices Trading', items:['1 Trading Lot = 1 Point','Global index coverage','Redeem anytime'] },
+  stocks:   { title:'Stocks',   t:'Trade shares of listed companies and earn a point on every trading lot you place.', card:'Stocks Trading', items:['1 Trading Lot = 1 Point','Listed company shares','Redeem anytime'] },
+  cryptos:  { title:'Cryptos',  t:'Trade major cryptocurrencies and earn a point on every trading lot you place.', card:'Crypto Trading', items:['1 Trading Lot = 1 Point','Major digital assets','Redeem anytime'] }
+};
+const body = document.getElementById('panelBody');
+function show(k) {
+  const c = content[k];
+  body.classList.add('swap');
+  setTimeout(() => {
+    document.getElementById('pTitle').textContent = c.title;
+    document.getElementById('pText').textContent = c.t;
+    document.getElementById('cTitle').textContent = c.card;
+    document.getElementById('cList').innerHTML = c.items.map(i => '<li>' + i + '</li>').join('');
+    body.classList.remove('swap');
+  }, 200);
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.k === k));
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => show(t.dataset.k)));
+show('forex');
+
+/* Register modal */
+const modal = document.getElementById('modal');
+const openM = () => { modal.classList.add('open'); setTimeout(() => document.getElementById('rName').focus(), 50); };
+const closeM = () => modal.classList.remove('open');
+document.querySelectorAll('[data-open-register]').forEach(b => b.addEventListener('click', openM));
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeM));
+modal.addEventListener('click', e => { if (e.target === modal) closeM(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+document.getElementById('regForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (!f.name.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value)) return;
+  document.getElementById('formView').style.display = 'none';
+  document.getElementById('okView').classList.add('show');
+  f.reset();
+});
+</script>
+</body>
+</html>
